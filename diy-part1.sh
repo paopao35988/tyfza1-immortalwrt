@@ -17,7 +17,7 @@
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 #echo 'src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys.git;main' >>feeds.conf.default
-#echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
+echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
 
 #注释pon_userspace的feeds，并拉取onu源码
 sed -i '/^src-git pon_userspace/s/^/# /' feeds.conf.default
@@ -26,16 +26,11 @@ git clone https://github.com/naoki66/OpenWrt_ONU_CONFIG.git package/OpenWrt_ONU_
 
 
 #添加luci-theme-aurora
-#git clone https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
-#git clone https://github.com/eamonxg/luci-app-aurora-config.git package/luci-app-aurora-config
+git clone https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
+git clone https://github.com/eamonxg/luci-app-aurora-config.git package/luci-app-aurora-config
 
 #添加luci-app-airoha-npu
 git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-airoha-npu || exit 1
-
-
-# ========== 添加 maofan主题 + 仪表盘插件 ==========
-git clone https://github.com/huladabang/luci-theme-maofan.git package/luci-theme-maofan
-git clone https://github.com/huladabang/luci-app-maofan.git package/luci-app-maofan || exit 1
 
 # Lucky大吉插件
 git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git package/luci-app-lucky || exit 1
