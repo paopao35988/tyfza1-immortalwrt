@@ -1,9 +1,0 @@
-#!/bin/sh
-# 仅当maofan主题目录存在，才设置默认主题；不存在自动fallback bootstrap
-if [ -d "/www/luci-static/maofan" ]; then
-    uci set luci.main.mediaurlbase='/luci-static/maofan'
-else
-    uci set luci.main.mediaurlbase='/luci-static/bootstrap'
-fi
-uci commit luci
-exit 0
