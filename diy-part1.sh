@@ -36,3 +36,7 @@ git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-ai
 # ========== 添加 maofan主题 + 仪表盘插件 ==========
 git clone https://github.com/huladabang/luci-theme-maofan.git package/luci-theme-maofan
 git clone https://github.com/huladabang/luci-app-maofan.git package/luci-app-maofan || exit 1
+
+# Lucky大吉插件
+git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git package/luci-app-lucky || exit 1
+
