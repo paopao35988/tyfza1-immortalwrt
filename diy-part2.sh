@@ -69,11 +69,10 @@ else
     echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
 fi
 
-# 设置maofan uci-default脚本执行权限
-MAOFAN_UCI_SCRIPT="files/etc/uci-defaults/99-set-maofan"
-if [ -f "$MAOFAN_UCI_SCRIPT" ]; then
-    chmod +x "$MAOFAN_UCI_SCRIPT"
-    echo "chmod +x done: $MAOFAN_UCI_SCRIPT"
-else
-    echo "WARN: $MAOFAN_UCI_SCRIPT not found, skip chmod"
-fi
+mkdir -p files/etc/config
+cat > files/etc/config/luci <<EOF
+config core 'main'
+        option lang 'auto'
+        option mediaurlbase '/luci-static/fluent'
+        option resourcebase '/luci-static/resources'
+EOF
