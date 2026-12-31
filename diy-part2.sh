@@ -58,3 +58,22 @@ if [ -f "$WFO_FW_MK" ]; then
 else
     echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
 fi
+# 原有全部内容不动
+WFO_FW_MK="feeds/rtl9617c/rtl9617c-wfo/firmware/Makefile"
+if [ -f "$WFO_FW_MK" ]; then
+    if ! grep -q -- '-fno-jump-tables' "$WFO_FW_MK"; then
+        sed -i 's|-fno-unroll-loops \\|-fno-unroll-loops -fno-jump-tables \\|' "$WFO_FW_MK"
+    fi
+    echo "Patched: $WFO_FW_MK (-fno-jump-tables for clang>=19)"
+else
+    echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
+fi
+
+# 设置maofan uci-default脚本执行权限
+MAOFAN_UCI_SCRIPT="files/etc/uci-defaults/99-set-maofan"
+if [ -f "$MAOFAN_UCI_SCRIPT" ]; then
+    chmod +x "$MAOFAN_UCI_SCRIPT"
+    echo "chmod +x done: $MAOFAN_UCI_SCRIPT"
+else
+    echo "WARN: $MAOFAN_UCI_SCRIPT not found, skip chmod"
+fi
