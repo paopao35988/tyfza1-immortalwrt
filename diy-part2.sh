@@ -58,16 +58,6 @@ if [ -f "$WFO_FW_MK" ]; then
 else
     echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
 fi
-# 原有全部内容不动
-WFO_FW_MK="feeds/rtl9617c/rtl9617c-wfo/firmware/Makefile"
-if [ -f "$WFO_FW_MK" ]; then
-    if ! grep -q -- '-fno-jump-tables' "$WFO_FW_MK"; then
-        sed -i 's|-fno-unroll-loops \\|-fno-unroll-loops -fno-jump-tables \\|' "$WFO_FW_MK"
-    fi
-    echo "Patched: $WFO_FW_MK (-fno-jump-tables for clang>=19)"
-else
-    echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
-fi
 # diy-part2.sh
 rm -rf package/luci-theme-fluent
 git clone -b ucode https://github.com/DevOpenWrt/luci-theme-fluent.git package/luci-theme-fluent
