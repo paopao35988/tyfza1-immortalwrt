@@ -68,6 +68,9 @@ if [ -f "$WFO_FW_MK" ]; then
 else
     echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
 fi
+# diy-part2.sh
+rm -rf package/luci-theme-fluent
+git clone -b ucode https://github.com/DevOpenWrt/luci-theme-fluent.git package/luci-theme-fluent
 
 mkdir -p files/etc/config
 cat > files/etc/config/luci <<EOF
