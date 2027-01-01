@@ -59,13 +59,6 @@ else
     echo "WARN: $WFO_FW_MK not found, skip PE ISA fix"
 fi
 # diy-part2.sh
-rm -rf package/luci-theme-fluent
-git clone -b ucode https://github.com/DevOpenWrt/luci-theme-fluent.git package/luci-theme-fluent
+# 设置默认主题为 fluent
+sed -i 's|option mediaurlbase.*|option mediaurlbase "/luci-static/fluent"|' package/base-files/files/etc/config/luci
 
-mkdir -p files/etc/config
-cat > files/etc/config/luci <<EOF
-config core 'main'
-        option lang 'auto'
-        option mediaurlbase '/luci-static/fluent'
-        option resourcebase '/luci-static/resources'
-EOF
