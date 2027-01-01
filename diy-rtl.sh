@@ -23,3 +23,9 @@ echo 'src‑git fluent https://github.com/DevOpenWrt/luci‑theme‑fluent.git;u
 # Add luci-theme-vantage
 #git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
 git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
+
+#添加luci-app-airoha-npu
+git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-airoha-npu || exit 1
+
+# Lucky大吉插件
+git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git package/luci-app-lucky || exit 1
