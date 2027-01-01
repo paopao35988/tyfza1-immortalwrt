@@ -17,8 +17,8 @@
 # Add a feed source
 #echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
-#echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
-echo 'src‑git fluent https://github.com/DevOpenWrt/luci‑theme‑fluent.git;ucode' >>feeds.conf.default
+echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
+echo 'src-git fluent https://github.com/DevOpenWrt/luci-theme-fluent.git;ucode' >>feeds.conf.default
 
 # Add luci-theme-vantage
 #git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
