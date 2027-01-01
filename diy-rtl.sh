@@ -42,3 +42,9 @@ git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-ai
 
 # Lucky大吉插件
 git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git package/luci-app-lucky || exit 1
+
+git clone https://github.com/pymumu/openwrt-smartdns package/smartdns
+git clone https://github.com/pymumu/luci-app-smartdns package/luci-app-smartdns
+
+# 2.拉取adguardhome luci管理界面（ThingsWhy修复版，适配ucode luci）
+git clone https://github.com/ThingsWhy/luci-app-adguardhome package/luci-app-adguardhome
