@@ -24,6 +24,11 @@
 # git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
 # git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
 
+# 移除旧的feed方式，直接clone ucode分支
+rm -rf package/luci-theme-fluent
+git clone -b ucode https://github.com/LazuliKao/luci-theme-fluent.git package/luci-theme-fluent
+git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
+
 #添加luci-app-airoha-npu
 git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-airoha-npu || exit 1
 
