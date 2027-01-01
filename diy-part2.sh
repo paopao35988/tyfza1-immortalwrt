@@ -60,5 +60,12 @@ else
 fi
 # diy-part2.sh
 # 设置默认主题为 fluent
-sed -i 's|option mediaurlbase.*|option mediaurlbase "/luci-static/fluent"|' package/base-files/files/etc/config/luci
+# 设置默认主题 fluent
+LUCI_CONF="package/base-files/files/etc/config/luci"
+if [ -f "$LUCI_CONF" ]; then
+  sed -i 's|option mediaurlbase.*|option mediaurlbase "/luci-static/fluent"|' "$LUCI_CONF"
+else
+  echo "config luci
+        option mediaurlbase '/luci-static/fluent'" > "$LUCI_CONF"
+fi
 
