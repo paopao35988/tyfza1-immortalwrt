@@ -21,8 +21,8 @@ echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package'
 echo 'src-git fluent https://github.com/DevOpenWrt/luci-theme-fluent.git;ucode' >>feeds.conf.default
 
 # Add luci-theme-vantage
-#git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
-git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
+# git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
+# git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
 
 #添加luci-app-airoha-npu
 git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-airoha-npu || exit 1
