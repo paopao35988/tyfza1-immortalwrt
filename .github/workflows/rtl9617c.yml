@@ -56,9 +56,6 @@ jobs:
         sudo bash -c 'bash <(curl -s https://build-scripts.immortalwrt.org/init_build_environment.sh)'
         sudo -E apt-get -qq autoremove --purge
         sudo -E apt-get -qq clean
-        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-        . "$HOME/.cargo/env"
-        rustup target add aarch64-unknown-linux-musl
         sudo timedatectl set-timezone "$TZ"
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
@@ -91,6 +88,27 @@ jobs:
         chmod +x $DIY_P2_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
+    - name: Setup ccache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.ccache
+        key: ${{ runner.os }}-ccache-${{ hashFiles('openwrt/.config') }}
+        restore-keys: |
+          ${{ runner.os }}-ccache-
+
+    - name: Enable ccache env
+      run: |
+        echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
+        echo "CCACHE_MAXSIZE=12G" >> $GITHUB_ENV
+        
+    - name: Cache dl source
+      uses: actions/cache@v4
+      with:
+        path: openwrt/dl
+        key: ${{ runner.os }}-dl-${{ hashFiles('openwrt/feeds.conf.default','openwrt/.config') }}
+        restore-keys: |
+          ${{ runner.os }}-dl-
 
     - name: Download package
       id: package
@@ -106,7 +124,7 @@ jobs:
       run: |
        cd openwrt
        echo -e "$(nproc) thread compile"
-       make -j$(nproc) || make -j1 || make -j1 V=s
+       make -j4 || make -j2 V=s
        echo "status=success" >> $GITHUB_OUTPUT
        grep '^CONFIG_TARGET.*DEVICE.*=y' .config | sed -r 's/.*DEVICE_(.*)=y/\1/' > DEVICE_NAME
        # 只取第一行，去掉换行，避免多行写入GITHUB_ENV
