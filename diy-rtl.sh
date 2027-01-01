@@ -27,6 +27,14 @@
 # 移除旧的feed方式，直接clone ucode分支
 rm -rf package/luci-theme-fluent
 git clone -b ucode https://github.com/LazuliKao/luci-theme-fluent.git package/luci-theme-fluent
+
+# ==========新增 maofan 主题&app 克隆================
+rm -rf package/luci-theme-maofan
+rm -rf package/luci-app-maofan
+git clone https://github.com/maofan/openwrt-luci-theme-maofan.git package/luci-theme-maofan
+git clone https://github.com/maofan/openwrt-luci-app-maofan.git package/luci-app-maofan
+# =================================================
+
 git clone https://github.com/danety/luci-app-xupnpd.git package/luci-app-xupnpd
 
 #添加luci-app-airoha-npu
