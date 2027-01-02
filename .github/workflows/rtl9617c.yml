@@ -104,9 +104,9 @@ jobs:
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
         
-     - name: Setup ccache
-        uses: actions/cache@v4
-        with:
+    - name: Setup ccache
+      uses: actions/cache@v4
+      with:
         path: openwrt/.ccache
         key: ccache-${{ runner.os }}-${{ github.run_id }}
         restore-keys: |
