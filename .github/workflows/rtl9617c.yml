@@ -114,10 +114,11 @@ jobs:
       id: package
       run: |
         cd openwrt
+        rm -rf dl/go-mod-cache
         make defconfig
         make download -j8
-        find dl -size -1024c -exec ls -l {} \;
-        find dl -size -1024c -exec rm -f {} \;
+        find dl -maxdepth 1 -size -1024c -exec ls -l {} \;
+        find dl -maxdepth 1 -size -1024c -exec rm -f {} \;
 
     - name: Compile the firmware
       id: compile
