@@ -87,14 +87,13 @@ jobs:
       run: |
         echo "ver=$(sed -n 's/^PKG_VERSION:=//p' openwrt/feeds/packages/lang/rust/Makefile)" >> $GITHUB_OUTPUT
 
-    - name: Cache rust host toolchain
-      uses: actions/cache@v4
+    - name: Restore rust host toolchain
+      id: rustcache
+      uses: actions/cache/restore@v4
       with:
         path: openwrt/staging_dir/host
-        key: rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}-${{ github.run_id }}
-        restore-keys: |
-          rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}-
-          rust-host-${{ runner.os }}-
+        key: rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}
+
 
     - name: Load custom configuration
       run: |
@@ -152,6 +151,13 @@ jobs:
        fi
        echo "FILE_DATE=_$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
 
+    # 放在 Compile the firmware 之后
+    - name: Save rust host toolchain
+      if: steps.rustcache.outputs.cache-hit != 'true' && success()
+      uses: actions/cache/save@v4
+      with:
+        path: openwrt/staging_dir/host
+        key: rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}
 
     - name: Check space usage
       if: (!cancelled())
