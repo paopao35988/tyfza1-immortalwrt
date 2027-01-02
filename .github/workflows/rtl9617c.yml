@@ -88,19 +88,19 @@ jobs:
         chmod +x $DIY_P2_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
-    - name: Setup ccache
-      uses: actions/cache@v4
-      with:
-        path: |
-          ~/.ccache
-        key: ${{ runner.os }}-ccache-${{ hashFiles('openwrt/.config') }}
+        
+     - name: Setup ccache
+        uses: actions/cache@v4
+        with:
+        path: openwrt/.ccache
+        key: ccache-${{ runner.os }}-${{ github.run_id }}
         restore-keys: |
-          ${{ runner.os }}-ccache-
+          ccache-${{ runner.os }}-
 
     - name: Enable ccache env
       run: |
-        echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
-        echo "CCACHE_MAXSIZE=12G" >> $GITHUB_ENV
+        echo "CCACHE_MAXSIZE=3G" >> $GITHUB_ENV
+
         
     - name: Cache dl source
       uses: actions/cache@v4
