@@ -75,11 +75,26 @@ jobs:
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
 
+    
     - name: Update feeds
       run: cd openwrt && ./scripts/feeds update -a
-
     - name: Install feeds
       run: cd openwrt && ./scripts/feeds install -a
+
+    # ↓↓↓ 新增：缓存 rust 工具链，命中后整个 rust/LLVM 编译会被跳过
+    - name: Read rust version
+      id: rust
+      run: |
+        echo "ver=$(sed -n 's/^PKG_VERSION:=//p' openwrt/feeds/packages/lang/rust/Makefile)" >> $GITHUB_OUTPUT
+
+    - name: Cache rust host toolchain
+      uses: actions/cache@v4
+      with:
+        path: openwrt/staging_dir/host
+        key: rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}-${{ github.run_id }}
+        restore-keys: |
+          rust-host-${{ runner.os }}-${{ steps.rust.outputs.ver }}-
+          rust-host-${{ runner.os }}-
 
     - name: Load custom configuration
       run: |
