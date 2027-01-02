@@ -67,4 +67,9 @@ config luci
         option mediaurlbase '/luci-static/maofan'
 EOF
 
+RUST_MK="feeds/packages/lang/rust/Makefile"
+if [ -f "$RUST_MK" ] && ! grep -q -- '--set=build.ccache=true' "$RUST_MK"; then
+    sed -i 's|^\(\s*\)--ci false \\$|\1--ci false \\\n\1--set=build.ccache=true \\|' "$RUST_MK"
+    echo "Patched: $RUST_MK (build.ccache=true)"
+fi
 
