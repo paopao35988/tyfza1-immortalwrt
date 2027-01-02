@@ -131,9 +131,11 @@ jobs:
         cd openwrt
         rm -rf dl/go-mod-cache
         make defconfig
+        grep -q '^CONFIG_CCACHE=y' .config || echo 'CONFIG_CCACHE=y' >> .config
         make download -j8
         find dl -maxdepth 1 -size -1024c -exec ls -l {} \;
         find dl -maxdepth 1 -size -1024c -exec rm -f {} \;
+
 
     - name: Compile the firmware
       id: compile
